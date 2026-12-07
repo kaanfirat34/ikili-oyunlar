@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İkili Oyunlar – Gizlilik Politikası</title>
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--text:#15171d;--muted:#6a6f7e;--accent:#2f7bff;--border:#e1e4eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1116;--card:#181b22;--text:#eceef3;--muted:#9298a8;--accent:#5b9bff;--border:#2a2f3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:17px;margin:22px 0 6px}
+p,li{margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+nav button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-l]{display:none}
+[data-l].on{display:block}
+</style>
+</head>
+<body>
+<main>
+<nav id="langs"></nav>
+<div class="card">
+
+<section data-l="tr">
+<h1>Gizlilik Politikası</h1>
+<p class="muted">İkili Oyunlar · Turquoise Studio Apps · Son güncelleme: 7 Aralık 2026</p>
+<p>İkili Oyunlar, iki kişinin aynı telefonda karşılıklı oynadığı oyunlardan oluşur. Uygulama kişisel verilerinizi toplamaz, satmaz ve hiçbir sunucuya göndermez. Uygulamanın internet izni yoktur; tüm oyunlar telefonun içinde çalışır.</p>
+<h2>Saklanan veriler</h2>
+<ul>
+<li>Yalnızca menüdeki görünüm tercihiniz (2 ya da 3 sütun) cihazınızda saklanır.</li>
+<li>Oyun skorları yalnızca oyun sürerken bellekte tutulur, kaydedilmez.</li>
+<li>Uygulamada hesap, reklam, uygulama içi satın alma, analiz ya da takip aracı yoktur.</li>
+</ul>
+<h2>İzinler</h2>
+<p>Uygulama özel bir izin istemez.</p>
+<h2>Verilerin silinmesi</h2>
+<p>Uygulamayı kaldırdığınızda saklanan tercih de cihazınızdan silinir.</p>
+<h2>Çocuklar</h2>
+<p>Uygulama çocuklardan ya da herhangi bir kullanıcıdan kişisel veri toplamaz.</p>
+<h2>İletişim</h2>
+<p>Sorularınızı Google Play'deki uygulama sayfasında bulunan geliştirici e-posta adresine gönderebilirsiniz.</p>
+</section>
+
+<section data-l="en">
+<h1>Privacy Policy</h1>
+<p class="muted">İkili Oyunlar · Turquoise Studio Apps · Last updated: 7 December 2026</p>
+<p>İkili Oyunlar is a set of games that two people play face to face on the same phone. The app does not collect, sell or send your personal data to any server. The app has no internet permission; every game runs on the phone.</p>
+<h2>Data stored</h2>
+<ul>
+<li>Only your menu layout choice (2 or 3 columns) is stored on your device.</li>
+<li>Game scores are kept in memory only while a game is running and are not saved.</li>
+<li>The app has no account, ads, in-app purchases, analytics or tracking tools.</li>
+</ul>
+<h2>Permissions</h2>
+<p>The app does not request any special permission.</p>
+<h2>Deleting data</h2>
+<p>Uninstalling the app also removes the stored preference from your device.</p>
+<h2>Children</h2>
+<p>The app does not collect personal data from children or any other user.</p>
+<h2>Contact</h2>
+<p>Send questions to the developer email address shown on the app's Google Play page.</p>
+</section>
+
+</div>
+</main>
+<script>
+const L={tr:'Türkçe',en:'English'};
+const nav=document.getElementById('langs');
+function show(l){
+  document.querySelectorAll('[data-l]').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===l));
+  document.documentElement.lang=l;document.title=document.querySelector(`[data-l="${l}"] h1`).textContent;
+}
+Object.entries(L).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.dataset.k=k;b.onclick=()=>{show(k);history.replaceState(null,'','#'+k)};nav.appendChild(b)});
+const want=(location.hash.slice(1)||'').toLowerCase();
+const pick=L[want]?want:((navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L[x])||'en');
+show(pick);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase();if(L[h])show(h)});
+</script>
+</body>
+</html>
